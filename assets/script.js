@@ -40,34 +40,58 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
-    // Navbar scroll behavior with delay
+    // Navbar text color change based on section background
     var navbar = document.querySelector(".navbar-quantech");
-    var lastScrollY = 0;
-    var scrollTimeout;
+    var heroSection = document.querySelector(".hero-section-figma");
 
-    window.addEventListener("scroll", function() {
-        var currentScrollY = window.scrollY;
+    function updateNavbarColor() {
+        var navbarRect = navbar.getBoundingClientRect();
+        var navbarCenter = navbarRect.top + navbarRect.height / 2;
 
-        // Clear existing timeout
-        clearTimeout(scrollTimeout);
+        var isOverHeroSection = false;
 
-        // Add delay before executing scroll behavior
-        scrollTimeout = setTimeout(function() {
-            if (currentScrollY > lastScrollY && currentScrollY > 100) {
-                // Scrolling down - hide navbar
-                navbar.classList.add("hidden");
-            } else if (currentScrollY < lastScrollY) {
-                // Scrolling up - show navbar with dark background
-                navbar.classList.remove("hidden");
-                navbar.classList.add("scrolled");
+        if (heroSection) {
+            var heroRect = heroSection.getBoundingClientRect();
+
+            // Check if navbar center is within the hero section
+            if (navbarCenter >= heroRect.top && navbarCenter <= heroRect.bottom) {
+                isOverHeroSection = true;
             }
+        }
 
-            // Remove scrolled class when at top
-            if (currentScrollY <= 50) {
-                navbar.classList.remove("scrolled");
+        if (isOverHeroSection) {
+            navbar.classList.add("light-text");
+        } else {
+            navbar.classList.remove("light-text");
+        }
+    }
+
+    // Update on scroll
+    window.addEventListener("scroll", updateNavbarColor);
+
+    // Update on load
+    updateNavbarColor();
+
+    // Scroll animations
+    var animatedElements = document.querySelectorAll('.scroll-animate');
+
+    function checkScroll() {
+        animatedElements.forEach(function(element) {
+            var elementTop = element.getBoundingClientRect().top;
+            var elementBottom = element.getBoundingClientRect().bottom;
+            var windowHeight = window.innerHeight;
+
+            // Trigger animation before section enters viewport (150px buffer)
+            // This ensures the edge is never visible before animation starts
+            if (elementTop < windowHeight + 150 && elementBottom > 0) {
+                element.classList.add('visible');
             }
+        });
+    }
 
-            lastScrollY = currentScrollY;
-        }, 150); // 150ms delay
-    });
+    // Run on scroll
+    window.addEventListener('scroll', checkScroll);
+
+    // Run on load
+    checkScroll();
 });

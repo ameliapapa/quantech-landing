@@ -13,9 +13,9 @@
     <!-- Navigation Bar -->
     <nav class="navbar-quantech">
       <div class="nav-logo">
-        <a href="#" style="display: flex; align-items: center; gap: 10px;">
-          <img src="./assets/images/Asset 1.svg" alt="Quantech Icon" style="height: 36px;">
-          <img src="./assets/images/logo.svg" alt="Quantech" style="height: 20px;">
+        <a href="#">
+          <img src="./assets/images/Asset 1.svg" alt="Quantech Icon" class="nav-logo-icon">
+          <img src="./assets/images/logo.svg" alt="Quantech" class="nav-logo-text">
         </a>
       </div>
       <div class="nav-right">
@@ -23,15 +23,13 @@
           <a href="#about">About us</a>
           <a href="#services">Services</a>
           <a href="#blog">Blog</a>
-        </div>
-        <div class="nav-button">
-          <div class="anim-layer"></div>
-          <a href="#contact">Contact us</a>
+          <div class="nav-button">
+            <a href="#contact">Contact us</a>
+          </div>
         </div>
       </div>
       <div class="mobile-nav-controls">
         <div class="nav-button-mobile">
-          <div class="anim-layer"></div>
           <a href="#contact">Contact us</a>
         </div>
         <div id="hamburger-menu">&#9776;</div>
@@ -57,21 +55,27 @@
     <main>
       <!-- Hero Section -->
       <section class="hero-section-figma" id="home">
-        <div class="container position-relative">
-          <div class="row">
-            <div class="col-lg-7">
-              <div class="hero-content-figma">
-                <h1 class="mb-4">Building AI systems that empower the region</h1>
-                <p class="mb-5">We accelerate the digital capacity of  Albania's governments and businesses through real AI solutions</p>
-                <a class="hero-btn-primary-figma" href="#contact">Book a consultation</a>
+        <div class="hero-base-layer"></div>
+        <div class="hero-text-container">
+          <div class="container position-relative">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="hero-content-figma text-center">
+                  <h1 class="mb-4">Building AI systems that <strong>empower</strong> the region</h1>
+                </div>
               </div>
             </div>
           </div>
         </div>
+        <div class="hero-fog-layer"></div>
+        <div class="hero-grass-layer"></div>
+        <div class="hero-button-container">
+          <a class="hero-btn-primary-figma" href="#contact">Book a consultation</a>
+        </div>
       </section>
 
       <!-- Value Proposition Section -->
-      <section class="value-proposition py-5">
+      <section class="value-proposition py-5 scroll-animate">
         <div class="container py-5">
           <div class="row g-4">
             <div class="col-lg-4">
@@ -106,7 +110,7 @@
       </section>
 
       <!-- Services Section -->
-      <section class="services-figma py-5" id="services">
+      <section class="services-figma py-5 scroll-animate" id="services">
         <div class="container py-4">
           <h2 class="section-title-figma text-center mb-5">What We Do</h2>
           <div class="row g-4">
@@ -142,7 +146,7 @@
       </section>
 
       <!-- Our Approach Section -->
-      <section class="approach-section py-5">
+      <section class="approach-section py-5 scroll-animate">
         <div class="container py-4">
           <h2 class="section-title-approach text-center mb-3">Our Approach</h2>
           <p class="approach-subtitle text-center mb-5">A collaborative methodology designed to deliver sustainable results</p>
@@ -168,28 +172,26 @@
       </section>
 
       <!-- Contact Section -->
-      <section class="contact-section-figma py-5" id="contact">
+      <section class="contact-section-figma py-5 scroll-animate" id="contact">
         <div class="container py-4">
           <div class="contact-wrapper-figma position-relative">
-            <div class="row">
-              <div class="col-lg-7">
-                <h2 class="contact-title-figma mb-4">Contact Us</h2>
-                <form>
-                  <div class="mb-4">
-                    <label class="contact-label mb-2">Name</label>
-                    <input type="text" class="form-control contact-input" placeholder="Name">
-                  </div>
-                  <div class="mb-4">
-                    <label class="contact-label mb-2">Email*</label>
-                    <input type="email" class="form-control contact-input" placeholder="Email">
-                  </div>
-                  <div class="mb-4">
-                    <label class="contact-label mb-2">Message*</label>
-                    <textarea class="form-control contact-textarea" rows="5" placeholder="Message"></textarea>
-                  </div>
-                  <button type="submit" class="btn contact-btn-submit w-100">Send Message</button>
-                </form>
-              </div>
+            <div class="contact-form-container">
+              <h2 class="contact-title-figma text-center">Contact Us</h2>
+              <form>
+                <div class="mb-4">
+                  <label class="contact-label mb-2">Name</label>
+                  <input type="text" class="form-control contact-input" placeholder="Name">
+                </div>
+                <div class="mb-4">
+                  <label class="contact-label mb-2">Email*</label>
+                  <input type="email" class="form-control contact-input" placeholder="Email" required>
+                </div>
+                <div class="mb-4">
+                  <label class="contact-label mb-2">Message*</label>
+                  <textarea class="form-control contact-textarea" rows="7" placeholder="Message" required></textarea>
+                </div>
+                <button type="submit" class="btn contact-btn-submit w-100">Send Message</button>
+              </form>
             </div>
           </div>
         </div>
@@ -206,25 +208,30 @@
                 <img src="./assets/images/Asset 1.svg" alt="Quantech Icon" style="height: 36px; filter: brightness(0) invert(1);">
                 <img src="./assets/images/logo.svg" alt="Quantech" style="height: 20px; filter: brightness(0) invert(1);">
               </a>
-              <div class="footer-contact-info">
-                <p>Email: <a href="mailto:info@quantech.al">info@quantech.al</a></p>
-                <p>Phone: <a href="tel:0692884699">069 288 4699</a></p>
-                <p>Address: Qafzotaj, Durrës<br>Albania</p>
+              <div class="footer-nav-links mb-4">
+                <ul class="footer-nav-horizontal">
+                  <li><a href="#about">About us</a></li>
+                  <li><a href="#services">Services</a></li>
+                  <li><a href="#services">Use Cases</a></li>
+                  <li><a href="#services">Pricing</a></li>
+                  <li><a href="#blog">Blog</a></li>
+                </ul>
               </div>
-            </div>
-            <div class="col-lg-6 mb-4 mb-lg-0">
-            </div>
-            <div class="col-lg-3">
               <ul class="footer-social">
                 <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
                 <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
                 <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
               </ul>
-              <ul class="footer-nav">
-                <li><a href="#about">About us</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#blog">Blog</a></li>
-              </ul>
+            </div>
+            <div class="col-lg-9 mb-4 mb-lg-0">
+              <div class="footer-contact-section">
+                <div class="footer-contact-label">Contact us:</div>
+                <div class="footer-contact-info">
+                  <p>Email: info@quantech.al</p>
+                  <p>Phone: 069 288 4699</p>
+                  <p>Address: Qafzotaj, Durrës Albania</p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -232,8 +239,8 @@
 
           <div class="row pt-4">
             <div class="col-lg-12">
-              <div class="footer-bottom d-flex flex-column flex-lg-row justify-content-between align-items-center">
-                <p class="footer-copyright mb-3 mb-lg-0">© 2025 Quantech. All Rights Reserved.</p>
+              <div class="footer-bottom d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
+                <p class="footer-copyright mb-0">© 2025 Quantech. All Rights Reserved.</p>
                 <a href="#privacy" class="footer-privacy-link">Privacy Policy</a>
               </div>
             </div>
